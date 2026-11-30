@@ -9,6 +9,449 @@ Follow the latest updates, features, and release history for **HyperBridge**.
 
 ---
 
+## HyperBridge v0.6.0 🚀 — La actualización de personalización y diseño espacial
+
+¡Te damos la bienvenida al lanzamiento oficial y estable de **HyperBridge v0.6.0**! 🎉
+
+**v0.6.0** es nuestro lanzamiento más grande y transformador hasta la fecha. A lo largo de múltiples iteraciones de desarrollo y versiones beta, HyperBridge ha evolucionado de un puente de notificaciones a un completo **estudio de micro-widgets espaciales**, un motor abierto de **traductores personalizados** y un **compañero adaptativo para grandes pantallas** en Xiaomi HyperOS.
+
+Tanto si quieres crear widgets personalizados para la Dynamic Island al estilo KWGT, localizar y personalizar las notificaciones de cualquier aplicación mediante expresiones regulares (regex), o monitorizar en tiempo real la carga, los indicadores de privacidad (cámara/micrófono), grabaciones de pantalla y sesiones VPN, 0.6.0 te da el control absoluto.
+
+---
+
+### 🌟 Aspectos destacados
+
+#### 🎨 1. Studio Design y micro-widgets espaciales (estilo KWGT)
+Construye, personaliza y vincula micro-widgets interactivos que se renderizan directamente en la Super Isla de HyperOS como vistas nativas de Android (`RemoteViews`):
+* **Árbol de nodos por capas**: Organiza, agrupa y diseña contenedores (`Row`, `Column`, `Box`) junto con elementos de contenido (`Text`, `Button`, `Image`, `Progress`, `Shape`).
+* **Modos de tamaño espacial**: Diseña interfaces optimizadas para todas las dimensiones de isla: **Pequeña (Small)**, **Mediana (Medium)**, **Grande (Large)**, **Extra-Grande (Extra-Large)** y **Instantánea (Snapshot)**.
+* **Tokens dinámicos y fórmulas**: Vincula datos de notificación en tiempo real (`{notif.title}`, `{notif.text}`), tokens de reproducción multimedia (`{media.remaining}`), telemetría del dispositivo (`{device.battery}`), variables y fórmulas condicionales.
+* **Visibilidad condicional (`showIf`)**: Muestra elementos de forma condicional (p. ej., muestra el progreso solo durante descargas activas, o renderiza botones solo cuando hay disponible una respuesta rápida).
+* **Acciones interactivas en botones**: Dispara acciones de notificación, acciones inteligentes, respuestas rápidas, controles multimedia o enlaces profundos personalizados directamente desde los botones de la isla, con soporte de iconos con estado dinámico (p. ej., alternancia automática entre reproducir/pausar).
+* **Tipografía y fuentes**: Importa fuentes personalizadas TTF/OTF directamente en el estudio, renderizadas en mapas de bits de alta resolución para una nitidez absoluta.
+* **Libertad de estilo**: Soporte de lienzo raíz transparente, anulación de temas por contenedor y fondos de imagen en el lienzo raíz.
+* **Probador de escenarios en vivo**: Prueba tu diseño en tiempo real dentro del editor contra simulaciones de reproducción de audio, códigos OTP, descargas y llamadas entrantes.
+* **Empaquetado portátil `.hwidget`**: Exportación en 1 toque, modales de importación por asociación de archivos e integración completa con copias de seguridad del sistema.
+
+📖 **Aprende más en la documentación:**
+* [Resumen de Widget Studio y guía del editor](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-studio/)
+* [Elementos de widget y propiedades de nodo](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-elements/)
+* [Tokens dinámicos, fórmulas y condiciones `showIf`](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-formulas-conditions/)
+* [Esquemas de color y anulaciones para widgets personalizados](https://hyper-bridge.app/es/docs/customization/custom-widget-color-schemes/)
+* [Archivos `.hwidget`, empaquetado y exportación](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-files-packaging/)
+
+---
+
+#### 🧩 2. Framework de Traductores Personalizados (`.htrans`) y RAW_PARAM_V2
+Toma el control absoluto de cómo se muestran las notificaciones de apps de terceros en la Super Isla:
+* **Editor visual de traductores integrado**: Crea y prueba reglas personalizadas al instante sin esperar actualizaciones de la aplicación.
+* **Coincidencia flexible**: Extracción por expresiones regulares (regex), mapeo dinámico de variables, asignación de acciones personalizadas y vinculación de temas.
+* **Personalización granular de ranuras de la píldora y extracciones contextuales**: Elige gráficos y texto personalizados para la ranura izquierda y modos contextuales para la ranura derecha (autodetección inteligente, códigos 2FA/OTP, datos de vuelos y tarjetas de embarque, insignias de chats no leídos `+3`, porcentajes de progreso y contadores multimedia transcurrido vs. restante).
+* **Temporizadores y cronómetros configurables**: Modos de inicio dedicados (*Automático*, *Primera detección* o *Marca de tiempo de la notificación*) y dirección progresiva o regresiva para llamadas, sesiones de juego y notificaciones continuas.
+* **Contratos Super Island `RAW_PARAM_V2`**: Los creadores avanzados pueden omitir las plantillas estándar y construir contratos JSON nativos de HyperOS con interfaces de isla dual (`smallIslandArea` y `bigIslandArea`), `coverInfo`, `progressInfo`, `chatInfo`, `baseInfo` y `bgInfo`.
+* **Adaptación a pantalla de bloqueo y privacidad**: Selector dedicado "Mostrar en pantalla de bloqueo" que conmuta dinámicamente `islandProperty` (0 bloqueado, 1 desbloqueado), respetando estrictamente los ajustes del sistema cuando las notificaciones ocultan contenido confidencial.
+* **Control de alertas y orientación**: Opción "Flotar solo en la primera alerta" para suprimir popups flotantes repetidos en notificaciones de progreso, más el modo **"Menos en horizontal"** para omitir popups flotantes en orientación apaisada.
+* **Importación y exportación SAF**: Empaqueta y comparte archivos independientes `.htrans` y paquetes `.htrans.zip` entre dispositivos.
+
+📖 **Aprende más en la documentación:**
+* [Guía de traductores personalizados y editor visual](https://hyper-bridge.app/es/docs/customization/custom-translators/)
+* [Especificación técnica de `.htrans` y `RAW_PARAM_V2`](https://hyper-bridge.app/es/docs/advanced/translators-specification/)
+* [Ajustes de aplicaciones y comportamiento de notificaciones](https://hyper-bridge.app/es/docs/getting-started/app-settings/)
+
+---
+
+#### 📱 3. Rediseño adaptativo para tablets, plegables y DeX
+Construido sobre los paradigmas modernos de Window Size Class para aprovechar al máximo pantallas anchas y plegables:
+* **Espacio de trabajo Studio en 3 columnas**: Lienzo con desplazamiento fluido, ajuste interactivo del viewport y barras de herramientas laterales.
+* **Paneles divididos y en cascada en Theme Creator**: Inspecciona la configuración del tema en un lado mientras ajustas tokens de color y componentes en el otro.
+* **Experiencia de traductores en doble panel**: Navegación en cascada para acelerar la localización de cadenas y las pruebas de traducción.
+
+📖 **Aprende más en la documentación:**
+* [UI adaptativa para tablets, plegables y pantallas grandes](https://hyper-bridge.app/es/docs/getting-started/adaptive-large-screens/)
+
+---
+
+#### ⚡ 4. Botones de acciones inteligentes sensibles al contexto
+Botones interactivos inteligentes extraídos directamente del contenido de las notificaciones entrantes:
+* **Copia de OTP en 1 toque**: Aísla automáticamente códigos de verificación SMS y contraseñas de un solo uso para copiarlas al portapapeles.
+* **Abrir enlaces y marcar teléfonos**: Detecta URLs y números telefónicos para abrir el navegador o llamar con un solo toque.
+* **Seguimiento de paquetes**: Identifica códigos de seguimiento de paquetería para consultar envíos al instante.
+* **Indicaciones de navegación**: Reconoce ubicaciones compartidas y direcciones físicas para iniciar rutas de navegación inmediatamente.
+* **Selector de exclusión de apps M3 Expressive**: Filtra y añade apps a listas blancas o negras con buscador integrado.
+
+📖 **Aprende más en la documentación:**
+* [Guía de acciones inteligentes sensibles al contexto](https://hyper-bridge.app/es/docs/features/smart-actions/)
+* [Contribución de idiomas y patrones de acciones inteligentes](https://hyper-bridge.app/es/docs/contributing/smart-actions-languages/)
+
+---
+
+#### 🏝️ 5. Nuevas islas de sistema y telemetría
+Integración nativa ampliada para funciones esenciales del sistema sin necesidad de root:
+* **Isla de indicadores de privacidad**: Indicadores en vivo en la isla cuando el micrófono o la cámara están en uso, con estilos configurables (iconos de sensor vs. puntos de color minimalistas), texto de estado opcional y vista previa en tiempo real.
+* **Isla de estado de carga**: Isla interactiva de carga con diseños personalizables, vista previa en directo, modo de visualización de velocidad de carga, cálculo de potencia en baterías de doble celda y estimación de tiempo de carga de Xiaomi.
+* **Controles de grabación de pantalla**: Conexión IPC directa con la Grabadora de Pantalla de Xiaomi (`com.miui.screenrecorder`) para pausar, reanudar y detener grabaciones desde la isla, con previsualización tras guardar.
+* **Conectividad VPN**: Monitor del sistema con duración en directo, banderas de país, desconexión en 1 toque, orden de prioridad de proveedores y soporte para Cloudflare WARP.
+* **Depuración USB e inalámbrica**: Isla automática que indica sesiones activas de depuración ADB.
+* **Actualizaciones del sistema**: Integración nativa con la Super Isla para seguir la descarga e instalación de actualizaciones de Xiaomi.
+
+📖 **Aprende más en la documentación:**
+* [Guía de islas de sistema y telemetría](https://hyper-bridge.app/es/docs/features/system-apps/)
+* [Información general de Islas Dinámicas](https://hyper-bridge.app/es/docs/features/dynamic-islands/)
+
+---
+
+#### 🌟 6. Ecosistema de temas y Showcase de la comunidad
+* **Plataforma Community Showcase**: Explora e instala creaciones de la comunidad en [hyper-bridge.app/showcase/](https://hyper-bridge.app/showcase/), con enlaces destacados dentro de la app.
+* **Formato de empaquetado `.hscheme`**: Especificación estandarizada de temas de color con validación estricta para compartir con total fiabilidad.
+* **Gestor de temas Material 3 Expressive**: Pantalla de temas renovada con animaciones fluidas y compartición de archivos con nombres legibles.
+* **10 plantillas oficiales de HyperOS**: Diseña interfaces usando las plantillas oficiales de Xiaomi (seguimiento de envíos, tarjetas de embarque, transferencias de progreso, llamadas, cápsulas multimedia, etc.).
+* **Bento Grid en la pantalla de diseño**: Navegación unificada para Temas, Widgets de Isla, Diseños Personalizados y Traductores Inteligentes.
+
+📖 **Aprende más en la documentación:**
+* [Resumen de Design Hub](https://hyper-bridge.app/es/docs/customization/design-hub/)
+* [Diseños personalizados y plantillas oficiales de HyperOS](https://hyper-bridge.app/es/docs/features/custom-designs/)
+* [Creador de temas y esquemas de color](https://hyper-bridge.app/es/docs/customization/theme-creator/)
+* [Especificación de empaquetado de temas `.hscheme`](https://hyper-bridge.app/es/docs/advanced/theme-packaging-spec/)
+* [Guía del Community Showcase](https://hyper-bridge.app/es/docs/customization/community-showcase/) y [Cómo enviar creaciones](https://hyper-bridge.app/es/docs/contributing/showcase-submission/)
+
+---
+
+#### ⚡ 7. Rendimiento y Motor de Notificaciones 2.0
+* **Despacho en memoria con latencia cero**: La lectura de preferencias en la ruta crítica de notificaciones utiliza StateFlows en caché, eliminando cuellos de botella de SQLite/DataStore.
+* **Control de generaciones y registro de expiración**: `SourceProcessingGeneration` y `ExpiredIslandRegistry` eliminan condiciones de carrera, islas fantasma y parpadeos.
+* **Fiabilidad en mensajería, cortina y desbloqueo**: El seguimiento de familias de presentación gestiona ráfagas de chats grupales en WhatsApp, Telegram y Signal, corrigiendo duplicaciones en la cortina, comportamientos de respuesta/descarte, parpadeos al desbloquear con múltiples mensajes y duplicaciones de notificaciones de respaldo.
+* **Avatares `MessagingStyle` de AndroidX**: Las fotos de perfil se muestran nítidas sin tintes incorrectos del tema del sistema.
+* **Contadores multimedia monoespaciados y sincronización de búsqueda**: Integración del parámetro nativo `sameWidthDigitInfo` de HyperOS en la Big Island para evitar fluctuaciones y redimensionamientos durante la reproducción, junto con sincronización exacta del contador al adelantar o retroceder.
+* **Vida útil de llamadas y navegación**: Clasificación precisa de llamadas (entrante, en curso, retenida, finalizada), desmantelamiento limpio de islas al finalizar la llamada y ampliación de la vida útil de las islas de llamada y navegación más allá del límite predeterminado de 1 hora de HyperOS.
+* **Isla permanente y precisión en barras de progreso**: Cede momentáneamente ante notificaciones nativas prioritarias antes de restaurarse con suavidad, permanece visible mientras el reproductor está activo y evita que porcentajes de descuento o notificaciones continuas del navegador activen falsas barras de descarga.
+* **Compatibilidad con HyperOS 4 Beta**: Garantiza la visibilidad de las islas aplicando explícitamente parámetros `dismissible: false`.
+* **Apertura directa de apps**: Las cápsulas de mensajería inician aplicaciones mediante intents de actividad directos, eliminando retardos de trampolín.
+
+📖 **Aprende más en la documentación:**
+* [Configuración de la Isla Permanente](https://hyper-bridge.app/es/docs/features/permanent-island/)
+* [Respuesta rápida e islas de mensajería](https://hyper-bridge.app/es/docs/features/inline-reply/)
+* [Diagnóstico y seguimiento de eventos](https://hyper-bridge.app/es/docs/troubleshooting/diagnostics/)
+* [Portal completo de documentación de HyperBridge](https://hyper-bridge.app/es/docs/)
+
+---
+
+### 📋 Cambios a lo largo de la versión 0.6.0
+
+* l10n: Actualización de la traducción al coreano por @alexkoala en [#276](https://github.com/D4vidDf/HyperBridge/pull/276)
+* feat(i18n): traducción completa al árabe por @solom185 en [#280](https://github.com/D4vidDf/HyperBridge/pull/280)
+* chore: actualización de versión a 0.6.0-dev1 y migración de changelogs a documentación web por @D4vidDf en [#281](https://github.com/D4vidDf/HyperBridge/pull/281)
+* Epic/283: integración de funciones y mejoras del fork de sykeptical en hyper bridge v060 por @D4vidDf in [#300](https://github.com/D4vidDf/HyperBridge/pull/300)
+* Feature/app config screen por @D4vidDf en [#301](https://github.com/D4vidDf/HyperBridge/pull/301)
+* feat: Botones de acciones inteligentes — Copia de OTP, abrir enlace, llamar, seguimiento de paquetes (#270) por @noelpatata2 en [#303](https://github.com/D4vidDf/HyperBridge/pull/303)
+* fix: la isla permanente no permanece oculta tras notificaciones multimedia/focus persistentes (#255) por @noelpatata2 en [#304](https://github.com/D4vidDf/HyperBridge/pull/304)
+* feat(diagnostics): registro de descartes silenciosos, nuevas islas y eliminaciones del sistema por @noelpatata2 en [#308](https://github.com/D4vidDf/HyperBridge/pull/308)
+* fix(i18n): restauración de caracteres especiales en traducciones (#309) por @D4vidDf en [#311](https://github.com/D4vidDf/HyperBridge/pull/311)
+* fix: el TTL de islas estándar y de mensaje sigue el Auto-hide (#278) por @D4vidDf en [#312](https://github.com/D4vidDf/HyperBridge/pull/312)
+* update dev branch por @D4vidDf en [#313](https://github.com/D4vidDf/HyperBridge/pull/313)
+* feat(settings): créditos de islas del sistema y actualización de localización al español por @D4vidDf en [#314](https://github.com/D4vidDf/HyperBridge/pull/314)
+* refactor(ui): reorganización de pantallas de ajustes, personalización de navegación y selector de apps por @D4vidDf en [#315](https://github.com/D4vidDf/HyperBridge/pull/315)
+* feat(smart-actions): botón de indicaciones para enlaces de mapas compartidos (#270) por @noelpatata2 en [#316](https://github.com/D4vidDf/HyperBridge/pull/316)
+* feat(ui): introducción de `FeaturedNotificationWarningBanner` y aviso en `ActiveAppsPage` por @D4vidDf en [#317](https://github.com/D4vidDf/HyperBridge/pull/317)
+* feat(smart-actions): botón de indicaciones para direcciones físicas (#270) por @noelpatata2 en [#318](https://github.com/D4vidDf/HyperBridge/pull/318)
+* ci: flujo de trabajo de GitHub Actions para validación de tests y artefactos de APK debug (#349) por @D4vidDf en [#352](https://github.com/D4vidDf/HyperBridge/pull/352)
+* feat(translators): Framework de Traductores Personalizados (.htrans), Editor Visual, Motor Dinámico y Compartición SAF (#271) por @D4vidDf en [#353](https://github.com/D4vidDf/HyperBridge/pull/353)
+* feat: integración de isla de actualización del sistema y ajustes de personalización por @D4vidDf en [#365](https://github.com/D4vidDf/HyperBridge/pull/365)
+* fix: el toque en la isla de mensajes vuelve a abrir la app en Android 15+ (#359) por @noelpatata en [#366](https://github.com/D4vidDf/HyperBridge/pull/366)
+* fix: agrupación forzada de islas solo en Android 16+ (#358) por @noelpatata en [#368](https://github.com/D4vidDf/HyperBridge/pull/368)
+* feat: modo de presentación RAW_PARAM_V2 con variables y acciones personalizadas por @D4vidDf en [#369](https://github.com/D4vidDf/HyperBridge/pull/369)
+* fix: descartar el resumen del grupo cuando no quedan islas (#372) por @noelpatata en [#373](https://github.com/D4vidDf/HyperBridge/pull/373)
+* fix: el toque en la isla de mensajes abre la app mediante una actividad directa (#371, #382) por @noelpatata en [#386](https://github.com/D4vidDf/HyperBridge/pull/386)
+* feat(design): Compositor Visual de Plantillas de Isla con 10 plantillas oficiales de HyperOS, Bento Grid y Gestor de Diseños (#272, #327, #383, #385) por @D4vidDf en [#390](https://github.com/D4vidDf/HyperBridge/pull/390)
+* fix: asegurar visibilidad de islas en HyperOS 4 Beta configurando dismissible en false por @D4vidDf en [#393](https://github.com/D4vidDf/HyperBridge/pull/393)
+* refactor(strings): optimización de recursos de cadenas para Crowdin y simplificación de guías por @D4vidDf en [#399](https://github.com/D4vidDf/HyperBridge/pull/399)
+* fix(messaging): soporte de avatares AndroidX MessagingStyle y prevención de tinte (#395) por @D4vidDf en [#406](https://github.com/D4vidDf/HyperBridge/pull/406)
+* fix(call): coincidencia de palabras clave de silencio como palabras completas por @noelpatata en [#408](https://github.com/D4vidDf/HyperBridge/pull/408)
+* PR: Estudio de Micro-Widgets estilo KWGT y Constructor de Islas Espaciales (#273, Phase 5) por @D4vidDf en [#411](https://github.com/D4vidDf/HyperBridge/pull/411)
+* fix(progress): porcentajes de descuento no activan progreso de descarga (#408 follow-up) por @noelpatata en [#412](https://github.com/D4vidDf/HyperBridge/pull/412)
+* feat: persistencia de traductores con diseños personalizados, modales de importación y soporte de copia de seguridad por @D4vidDf en [#413](https://github.com/D4vidDf/HyperBridge/pull/413)
+* fix: desacoplamiento de ID de widget y assets al duplicar un diseño personalizado por @D4vidDf en [#414](https://github.com/D4vidDf/HyperBridge/pull/414)
+* feat(translator): orden configurable de medios en píldora compacta y estilo de isla para widgets por @D4vidDf en [#415](https://github.com/D4vidDf/HyperBridge/pull/415)
+* feat(translator): opción 'flotar solo en la primera alerta' para suprimir pop-ups repetidos por @D4vidDf en [#416](https://github.com/D4vidDf/HyperBridge/pull/416)
+* chore: actualización de SDKs, dependencias y configuración de temas Material 3 por @D4vidDf en [#418](https://github.com/D4vidDf/HyperBridge/pull/418)
+* feat(studio): selector de formas de botón y test de serialización por @D4vidDf en [#419](https://github.com/D4vidDf/HyperBridge/pull/419)
+* fix(nav): preservación de la pila de navegación y pestaña inicial entre cambios de configuración por @D4vidDf en [#420](https://github.com/D4vidDf/HyperBridge/pull/420)
+* feat(system): isla de estado de carga por @noelpatata en [#424](https://github.com/D4vidDf/HyperBridge/pull/424)
+* feat(charging): opciones de diseño personalizables y vista previa en vivo para la isla de carga por @D4vidDf en [#426](https://github.com/D4vidDf/HyperBridge/pull/426)
+* feat(design): enlace de tarjetas de banner hacia páginas del showcase por @D4vidDf en [#427](https://github.com/D4vidDf/HyperBridge/pull/427)
+* feat(design): rediseño de hoja de compartir con vistas previas estáticas y selector de exportación por @D4vidDf en [#428](https://github.com/D4vidDf/HyperBridge/pull/428)
+* feat(ui): rediseño de tarjetas de gestores con menú desplegable y confirmación de borrado por @D4vidDf en [#429](https://github.com/D4vidDf/HyperBridge/pull/429)
+* feat(system): isla de depuración USB e inalámbrica por @noelpatata en [#430](https://github.com/D4vidDf/HyperBridge/pull/430)
+* feat(vpn): pantalla de personalización de isla VPN y modos de detección por @D4vidDf en [#431](https://github.com/D4vidDf/HyperBridge/pull/431)
+* refactor(island): eliminación de vinculación de micro-widgets y gestión de fuentes de la isla permanente por @D4vidDf en [#432](https://github.com/D4vidDf/HyperBridge/pull/432)
+* feat(translator): comportamiento de mostrar en pantalla de bloqueo y cambio dinámico de propiedad por @D4vidDf en [#433](https://github.com/D4vidDf/HyperBridge/pull/433)
+* feat(packaging): formato .hscheme y validación estandarizada de paquetes por @D4vidDf en [#443](https://github.com/D4vidDf/HyperBridge/pull/443)
+* feat(studio): soporte de importación de fuentes personalizadas y selectores de paleta y familia tipográfica por @D4vidDf en [#446](https://github.com/D4vidDf/HyperBridge/pull/446)
+* feat(widget): renderizado de fuentes personalizadas a bitmap y mejora de resolución por @D4vidDf en [#447](https://github.com/D4vidDf/HyperBridge/pull/447)
+* feat(charging): modo de velocidad de carga, cálculo para doble celda y estimación de tiempo de carga Xiaomi por @D4vidDf en [#448](https://github.com/D4vidDf/HyperBridge/pull/448)
+* feat(design): creación de diseños vía Widget Studio desde el flujo de añadir diseño por @D4vidDf en [#449](https://github.com/D4vidDf/HyperBridge/pull/449)
+* feat(studio): fondo transparente y anulación de temas por contenedor por @D4vidDf en [#451](https://github.com/D4vidDf/HyperBridge/pull/451)
+* feat(widget): soporte de imágenes de fondo en lienzo raíz y resolución visual mejorada por @D4vidDf en [#452](https://github.com/D4vidDf/HyperBridge/pull/452)
+* feat: base de UI adaptativa para tablets, plegables y pantallas horizontales (Parte 1) por @D4vidDf en [#453](https://github.com/D4vidDf/HyperBridge/pull/453)
+* feat(theme): modernización de Theme Manager con Material 3 Expressive y compartición de archivos por @D4vidDf en [#454](https://github.com/D4vidDf/HyperBridge/pull/454)
+* feat(theme): interfaz de panel dividido y en cascada para Theme Creator en tablets y plegables por @D4vidDf en [#455](https://github.com/D4vidDf/HyperBridge/pull/455)
+* feat(studio): diseño adaptativo en 3 columnas, desplazamiento de lienzo y ajustes fluidos por @D4vidDf en [#456](https://github.com/D4vidDf/HyperBridge/pull/456)
+* feat(studio): personalización de marcadores de posición, renderizado en vivo y empaquetado por @D4vidDf en [#457](https://github.com/D4vidDf/HyperBridge/pull/457)
+* refactor(studio): extracción de ImageConfigSelectorCard para fuentes de imagen y configuración por @D4vidDf en [#458](https://github.com/D4vidDf/HyperBridge/pull/458)
+* feat(translator): diseño adaptativo de panel dividido y navegación en cascada en editor por @D4vidDf en [#460](https://github.com/D4vidDf/HyperBridge/pull/460)
+* feat(translator): personalización granular de ranuras de la píldora, diseños contextuales y modos de contador por @D4vidDf en [#463](https://github.com/D4vidDf/HyperBridge/pull/463)
+* fix(translator): restauración de traductores estándar y de mensaje al diseño de píldora rc1 por @D4vidDf en [#466](https://github.com/D4vidDf/HyperBridge/pull/466)
+* docs: actualización de README para 0.6.0 y renovación de capturas por @D4vidDf en [#467](https://github.com/D4vidDf/HyperBridge/pull/467)
+* fix(translator): uso de sameWidthDigitInfo en contador multimedia para evitar redimensionamiento por @D4vidDf en [#470](https://github.com/D4vidDf/HyperBridge/pull/470)
+* feat(translator): inicio de temporizador y dirección configurables para traductores personalizados por @D4vidDf en [#471](https://github.com/D4vidDf/HyperBridge/pull/471)
+* Potential fix for code scanning alert no. 1: Workflow does not contain permissions por @D4vidDf en [#475](https://github.com/D4vidDf/HyperBridge/pull/475)
+* fix: la isla permanente permanece oculta mientras se reproduce contenido multimedia (#445) por @noelpatata en [#476](https://github.com/D4vidDf/HyperBridge/pull/476)
+* fix(progress): notificaciones continuas del navegador no activan barra de descarga (#231) por @noelpatata en [#477](https://github.com/D4vidDf/HyperBridge/pull/477)
+* feat(settings): opción "Menos en horizontal" para omitir pop-up flotante al rotar por @noelpatata en [#478](https://github.com/D4vidDf/HyperBridge/pull/478)
+* fix(privacy): ocultar notificaciones del puente en pantalla de bloqueo si el origen está oculto por @noelpatata en [#479](https://github.com/D4vidDf/HyperBridge/pull/479)
+* i18n(es): traducciones al español para ajuste de flotación en horizontal y solución de problemas por @D4vidDf en [#483](https://github.com/D4vidDf/HyperBridge/pull/483)
+* feat(system): isla de indicadores de privacidad para micrófono y cámara en uso (#481) por @noelpatata en [#486](https://github.com/D4vidDf/HyperBridge/pull/486)
+* fix(call): finalizar isla de llamada cuando la app la reescribe como seguimiento (#226) por @noelpatata en [#487](https://github.com/D4vidDf/HyperBridge/pull/487)
+* fix(call,nav): islas de llamada y navegación superan el límite predeterminado de 1 h (#168) por @noelpatata en [#488](https://github.com/D4vidDf/HyperBridge/pull/488)
+* fix: la notificación del puente no repite el origen cuando la isla no se puede dibujar (#485) por @noelpatata en [#489](https://github.com/D4vidDf/HyperBridge/pull/489)
+* feat(privacy): opciones de personalización de estilo de indicador (icono vs punto) y visibilidad de texto por @D4vidDf en [#491](https://github.com/D4vidDf/HyperBridge/pull/491)
+* fix: corrección de duplicación de WhatsApp en cortina, parpadeo con múltiples mensajes y sincronización de contador por @D4vidDf en [#492](https://github.com/D4vidDf/HyperBridge/pull/492)
+* release: HyperBridge v0.6.0 Stable por @D4vidDf en [#484](https://github.com/D4vidDf/HyperBridge/pull/484)
+
+---
+
+### 💖 Comunidad y agradecimientos
+
+Un sincero agradecimiento a todas las personas que han contribuido con código, traducciones, pruebas y comentarios durante este hito:
+* **[Sykeptical](https://github.com/sykeptical)** por los controles IPC de Grabación de Pantalla, integración de VPN y conceptos iniciales de deduplicación de mensajería.
+* **@noelpatata / @noelpatata2** por los botones de Acciones Inteligentes, la isla de Indicadores de Privacidad, la isla de depuración USB/inalámbrica, la isla de estado de carga, el modo "Menos en horizontal", la privacidad en pantalla de bloqueo y las soluciones de ciclo de vida de llamadas/navegación.
+* **@alexkoala** y **@solom185** por las traducciones localizadas.
+* A todos los probadores y creadores del Community Showcase en Discord y GitHub.
+
+**Registro completo de cambios**: https://github.com/D4vidDf/HyperBridge/compare/v0.5.7...v0.6.0
+
+---
+
+## HyperBridge v0.6.0: La actualización espacial y de personalización 🚀
+
+¡Te damos la bienvenida al lanzamiento oficial y estable de **HyperBridge v0.6.0**! 🎉
+
+**v0.6.0** es nuestra versión más grande y transformadora hasta la fecha. A lo largo de múltiples iteraciones de desarrollo y versiones beta, HyperBridge ha evolucionado de un puente de notificaciones a un completo **estudio de micro-widgets espaciales**, un motor abierto de **traductores personalizados**, y un **compañero adaptativo para pantallas grandes** en Xiaomi HyperOS.
+
+Ya sea que desees crear micro-widgets interactivos estilo KWGT para la Dynamic Island, localizar y personalizar las notificaciones de cualquier aplicación mediante expresiones regulares (regex), o monitorizar en tiempo real la carga de batería, indicadores de privacidad (cámara/micrófono), grabaciones de pantalla y sesiones VPN, la versión 0.6.0 te ofrece control total.
+
+---
+
+### 🌟 Aspectos destacados
+
+#### 🎨 1. Diseños de Studio y Micro-Widgets Espaciales (Estilo KWGT)
+Crea, personaliza y vincula micro-widgets interactivos que se representan directamente en tu Super Island de HyperOS como vistas nativas de Android (`RemoteViews`):
+* **Árbol de nodos por capas**: Organiza, agrupa y estiliza contenedores (`Row`, `Column`, `Box`) junto con elementos de contenido (`Text`, `Button`, `Image`, `Progress`, `Shape`).
+* **Modos de dimensionamiento espacial**: Diseña estructuras optimizadas para todas las dimensiones de la isla: **Small**, **Medium**, **Large**, **Extra-Large** y **Snapshot**.
+* **Tokens dinámicos y fórmulas**: Vincula cargas útiles de notificaciones en tiempo real (`{notif.title}`, `{notif.text}`), tokens de reproducción multimedia (`{media.remaining}`), telemetría del dispositivo (`{device.battery}`), variables y fórmulas condicionales.
+* **Visibilidad condicional (`showIf`)**: Muestra elementos de forma condicional (por ejemplo, mostrar el progreso solo durante descargas activas, o renderizar botones solo cuando haya una respuesta rápida disponible).
+* **Acciones interactivas de botones**: Activa acciones de notificación, acciones inteligentes, respuestas rápidas, controles multimedia o enlaces directos personalizados directamente desde los botones de la isla, con cambio dinámico de iconos (ej. alternar play/pausa).
+* **Tipografía y fuentes**: Importa fuentes personalizadas TTF/OTF directamente en el estudio, renderizadas en mapas de bits de alta resolución para una visualización nítida.
+* **Libertad de estilo**: Soporte de lienzo raíz transparente, reemplazos de esquema de color por contenedor e imágenes de fondo en el lienzo raíz.
+* **Simulador de escenarios en tiempo real**: Prueba tu diseño directamente dentro del editor frente a reproducciones de audio simuladas, mensajes OTP, descargas y llamadas entrantes.
+* **Empaquetado portátil `.hwidget`**: Exportación en un toque, modales de importación por asociación de archivos e integración completa con copias de seguridad del sistema.
+
+📖 **Aprende más en la documentación:**
+* [Guía del Editor y Descripción General de Widget Studio](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-studio/)
+* [Elementos y Propiedades de Nodos de Widgets](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-elements/)
+* [Tokens Dinámicos, Fórmulas y Condiciones `showIf`](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-formulas-conditions/)
+* [Esquemas de Color Personalizados y Reemplazos](https://hyper-bridge.app/es/docs/customization/custom-widget-color-schemes/)
+* [Archivos `.hwidget`, Empaquetado y Distribución](https://hyper-bridge.app/es/docs/widget-studio/custom-widget-files-packaging/)
+
+---
+
+#### 🧩 2. Framework de Traductores Personalizados (`.htrans`) y RAW_PARAM_V2
+Toma el control absoluto de cómo se muestran las notificaciones de aplicaciones de terceros en la Super Island:
+* **Editor visual integrado de traductores**: Crea y prueba reglas personalizadas sin esperar actualizaciones de la aplicación.
+* **Coincidencia flexible**: Extracción mediante patrones regex, mapeo dinámico de variables, asignación de acciones personalizadas y vinculación de temas.
+* **Personalización granular de ranuras de píldora y extracciones contextuales**: Elige gráficos/textos personalizados para la ranura izquierda y modos categorizados para la ranura derecha—incluyendo Autodetección inteligente, códigos 2FA/OTP, detalles de vuelo y tarjeta de embarque, insignias de chat no leído (`+3`), porcentajes de progreso y contadores de reproducción transcurrido vs. restante (delimitados estrictamente a traductores personalizados para preservar el diseño clásico incorporado).
+* **Temporizadores y cronómetros configurables**: Modos dedicados de inicio de temporizador (*Automático*, *Primer detectado* o *Marca de tiempo de la notificación*) y dirección ascendente/descendente para llamadas de voz, sesiones de juego y notificaciones continuas sin cronómetros nativos.
+* **Contratos Super Island `RAW_PARAM_V2`**: Los creadores avanzados pueden omitir las plantillas estándar y construir contratos JSON nativos de HyperOS con distribuciones de isla dual (`smallIslandArea` y `bigIslandArea`), `coverInfo`, `progressInfo`, `chatInfo`, `baseInfo` y `bgInfo`.
+* **Adaptación a pantalla de bloqueo y privacidad**: Selector dedicado "Mostrar en pantalla de bloqueo" que conmuta dinámicamente `islandProperty` (0 bloqueado, 1 desbloqueado) para visibilidad en la pantalla de bloqueo, respetando estrictamente los ajustes de privacidad del sistema cuando la notificación de origen oculta contenido confidencial.
+* **Control de alertas y orientación**: Selector "Flotar solo en la primera alerta" para suprimir avisos emergentes repetidos en notificaciones de progreso frecuente, además del **Modo "Menos en horizontal"** para omitir avisos flotantes con el dispositivo girado.
+* **Importación/Exportación SAF**: Empaqueta y comparte paquetes independientes `.htrans` y `.htrans.zip` entre dispositivos.
+
+📖 **Aprende más en la documentación:**
+* [Guía de Traductores Personalizados y Editor Visual](https://hyper-bridge.app/es/docs/customization/custom-translators/)
+* [Especificación Técnica de `.htrans` y `RAW_PARAM_V2`](https://hyper-bridge.app/es/docs/advanced/translators-specification/)
+* [Ajustes de la Aplicación y Comportamiento de Notificaciones](https://hyper-bridge.app/es/docs/getting-started/app-settings/)
+
+---
+
+#### 📱 3. Rediseño Adaptativo para Pantallas Grandes, Plegables y DeX
+Construido sobre paradigmas modernos de Window Size Class para aprovechar al máximo tabletas, plegables y pantallas panorámicas:
+* **Espacio de trabajo Studio adaptable en 3 columnas**: Lienzo con desplazamiento panorámico, ajustes fluidos del viewport y barras de herramientas laterales dedicadas.
+* **Paneles divididos y en cascada en el Creador de Temas**: Inspecciona configuraciones de tema en un lado mientras ajustas tokens de color y componentes en el otro.
+* **Experiencia de traductor en doble panel**: Navegación en cascada para una localización y pruebas de traducción aceleradas.
+
+📖 **Aprende más en la documentación:**
+* [Interfaz Adaptativa para Tabletas, Plegables y Pantallas Grandes](https://hyper-bridge.app/es/docs/getting-started/adaptive-large-screens/)
+
+---
+
+#### ⚡ 4. Botones de Acciones Inteligentes según el Contexto
+Botones interactivos inteligentes extraídos directamente de las notificaciones entrantes:
+* **Copia de OTP en un toque**: Extrae automáticamente códigos de verificación por SMS y contraseñas de un solo uso para copiar al portapapeles al instante.
+* **Abrir enlaces y llamar a números**: Detecta URLs y números de teléfono en mensajes para iniciar el navegador o llamar con un solo toque.
+* **Seguimiento de paquetes**: Identifica códigos de seguimiento de empresas de paquetería para consultar envíos inmediatamente.
+* **Indicaciones paso a paso**: Reconoce enlaces de mapas compartidos y direcciones físicas para iniciar la navegación de rutas al instante.
+* **Selector de exclusión de apps Material 3 Expressive**: Filtra y añade aplicaciones a listas blancas o negras con controles de búsqueda.
+
+📖 **Aprende más en la documentación:**
+* [Guía de Acciones Inteligentes en Contexto](https://hyper-bridge.app/es/docs/features/smart-actions/)
+* [Contribución de Idiomas y Patrones para Acciones Inteligentes](https://hyper-bridge.app/es/docs/contributing/smart-actions-languages/)
+
+---
+
+#### 🏝️ 5. Nuevas Islas del Sistema y Telemetría
+Integración nativa ampliada para funciones centrales del dispositivo sin requerir root:
+* **Isla de Indicadores de Privacidad**: Indicadores en vivo en la isla para el uso activo de micrófono y cámara, con estilos personalizables (iconos de sensores frente a puntos de color minimalistas), texto de estado opcional para una píldora ultracompacta y vista previa en tiempo real.
+* **Isla de Estado de Carga del Sistema**: Isla en tiempo real con diseños configurables, previsualización en vivo, modo de visualización de velocidad de carga, cálculo de vatios para baterías de doble celda y estimación de tiempo de carga específica para dispositivos Xiaomi.
+* **Controles de Grabación de Pantalla**: Conexión IPC directa con la Grabadora de Pantalla de Xiaomi (`com.miui.screenrecorder`) para pausar, reanudar y detener grabaciones desde la isla, con banner de previsualización al guardar.
+* **Conectividad VPN**: Observador de red del sistema que registra duración en vivo, banderas de países, desconexión en un toque, orden de prioridad de proveedores y compatibilidad con el adaptador Cloudflare WARP.
+* **Depuración USB e Inalámbrica**: Isla de estado automática que indica sesiones activas de depuración ADB.
+* **Actualizaciones del Sistema**: Integración nativa con la Super Island para monitorizar el progreso de descarga e instalación de actualizaciones del sistema Xiaomi.
+
+📖 **Aprende más en la documentación:**
+* [Guía de Aplicaciones del Sistema e Islas de Telemetría](https://hyper-bridge.app/es/docs/features/system-apps/)
+* [Descripción General de Dynamic Islands](https://hyper-bridge.app/es/docs/features/dynamic-islands/)
+
+---
+
+#### 🌟 6. Comunidad Showcase y Ecosistema de Temas
+* **Plataforma Community Showcase**: Explora e instala creaciones de la comunidad en [hyper-bridge.app/showcase/](https://hyper-bridge.app/showcase/), con enlaces destacados dentro de la app.
+* **Formato de Empaquetado `.hscheme`**: Especificación estandarizada de empaquetado de esquemas de color con validación estricta para compartir con total fiabilidad.
+* **Gestor de Temas Material 3 Expressive**: Pantalla de temas rediseñada con animaciones fluidas y compartición de archivos con nombres legibles.
+* **10 Plantillas Oficiales de HyperOS**: Compón estructuras utilizando diseños oficiales de Xiaomi (seguimiento de envíos, tarjeta de embarque, transferencia de progreso, tarjeta de llamada, cápsula multimedia, etc.).
+* **Pantalla de Diseños en Bento Grid**: Navegación unificada para Temas, Widgets de Isla, Diseños Personalizados y Traductores Inteligentes.
+
+📖 **Aprende más en la documentación:**
+* [Descripción General del Centro de Diseño](https://hyper-bridge.app/es/docs/customization/design-hub/)
+* [Diseños Personalizados y Plantillas Oficiales de HyperOS](https://hyper-bridge.app/es/docs/features/custom-designs/)
+* [Creador de Temas y Esquemas de Color](https://hyper-bridge.app/es/docs/customization/theme-creator/)
+* [Especificación de Empaquetado de Temas `.hscheme`](https://hyper-bridge.app/es/docs/advanced/theme-packaging-spec/)
+* [Guía de Community Showcase](https://hyper-bridge.app/es/docs/customization/community-showcase/) y [Cómo Enviar Creaciones](https://hyper-bridge.app/es/docs/contributing/showcase-submission/)
+
+---
+
+#### ⚡ 7. Rendimiento y Motor de Notificaciones 2.0
+* **Despacho en memoria con latencia cero**: La lectura de preferencias en la ruta crítica de notificaciones se trasladó a StateFlows en caché, eliminando cuellos de botella de E/S en SQLite/DataStore.
+* **Control de generaciones y registro de expiración**: `SourceProcessingGeneration` y `ExpiredIslandRegistry` eliminan condiciones de carrera, islas fantasma y parpadeos.
+* **Fiabilidad en mensajería, panel y desbloqueo**: El seguimiento de familias de presentación resuelve ráfagas de chats grupales ("chat storms") en WhatsApp, Telegram y Signal, corrigiendo la duplicación en el panel, la falta de acciones de descartar/responder, el parpadeo al desbloquear con múltiples mensajes pendientes y la duplicación de notificaciones cuando una isla no puede dibujarse.
+* **Avatares AndroidX `MessagingStyle`**: Las fotos de perfil se muestran nítidas sin ser teñidas por los colores del tema del sistema.
+* **Contadores multimedia monoespaciados y sincronización de búsqueda**: Integración del atributo nativo `sameWidthDigitInfo` de HyperOS en la Big Island para evitar saltos visuales y redimensionamientos durante la reproducción, junto con una sincronización precisa al avanzar o retroceder en las pistas.
+* **Ciclos de vida de llamadas y navegación**: Clasifica estados de llamada Entrante, En curso, En espera y Finalizando con coincidencia de palabras completas para silenciar/reactivar, finaliza limpiamente las islas de llamada cuando se reescriben a finalizadas/perdidas, y extiende los tiempos de vida de las islas de llamadas y navegación más allá del límite de 1 hora de HyperOS.
+* **Isla permanente y precisión en progresos**: Cede momentáneamente ante notificaciones de enfoque nativas antes de restaurarse suavemente, se mantiene visible mientras se reproduce contenido multimedia y evita que los porcentajes de descuento o notificaciones persistentes del navegador activen falsamente barras de progreso de descarga.
+* **Compatibilidad con HyperOS 4 Beta**: Garantiza la visibilidad de la isla asegurando la aplicación explícita del parámetro `dismissible: false`.
+* **Apertura directa de apps**: Las cápsulas de mensajería abren las aplicaciones de destino mediante intents de actividad directos, eliminando retardos por trampolines.
+
+📖 **Aprende más en la documentación:**
+* [Configuración de la Isla Permanente](https://hyper-bridge.app/es/docs/features/permanent-island/)
+* [Respuesta Rápida e Islas de Mensajería](https://hyper-bridge.app/es/docs/features/inline-reply/)
+* [Diagnóstico y Registro de Eventos de Notificación](https://hyper-bridge.app/es/docs/troubleshooting/diagnostics/)
+* [Portal Completo de Documentación de HyperBridge](https://hyper-bridge.app/es/docs/)
+
+---
+
+### 📋 Qué ha cambiado a lo largo del hito 0.6.0
+
+* l10n: Update Korean translation by @alexkoala in [#276](https://github.com/D4vidDf/HyperBridge/pull/276)
+* feat(i18n): add comprehensive Arabic language translation by @solom185 in [#280](https://github.com/D4vidDf/HyperBridge/pull/280)
+* chore: bump version to 0.6.0-dev1 and migrate changelogs to web documentation by @D4vidDf in [#281](https://github.com/D4vidDf/HyperBridge/pull/281)
+* Epic/283: integrate features and enhancements from sykeptical fork into hyper bridge v060 by @D4vidDf in [#300](https://github.com/D4vidDf/HyperBridge/pull/300)
+* Feature/app config screen by @D4vidDf in [#301](https://github.com/D4vidDf/HyperBridge/pull/301)
+* feat: Smart Action buttons — OTP copy, open link, dial, track parcel (#270) by @noelpatata2 in [#303](https://github.com/D4vidDf/HyperBridge/pull/303)
+* fix: permanent island no longer stays hidden behind long-lived media/focus notifications (#255) by @noelpatata2 in [#304](https://github.com/D4vidDf/HyperBridge/pull/304)
+* feat(diagnostics): record silent drops, new islands and system removals by @noelpatata2 in [#308](https://github.com/D4vidDf/HyperBridge/pull/308)
+* fix(i18n): restore broken special characters across translations (#309) by @D4vidDf in [#311](https://github.com/D4vidDf/HyperBridge/pull/311)
+* fix: island TTL for message/standard islands now follows Auto-hide (#278) by @D4vidDf in [#312](https://github.com/D4vidDf/HyperBridge/pull/312)
+* update dev branch by @D4vidDf in [#313](https://github.com/D4vidDf/HyperBridge/pull/313)
+* feat(settings): add System Islands & Enhancements credit and update Spanish localizations by @D4vidDf in [#314](https://github.com/D4vidDf/HyperBridge/pull/314)
+* refactor(ui): overhaul settings screens layout, navigation customization, and smart action app picker by @D4vidDf in [#315](https://github.com/D4vidDf/HyperBridge/pull/315)
+* feat(smart-actions): Directions button for shared map links (#270) by @noelpatata2 in [#316](https://github.com/D4vidDf/HyperBridge/pull/316)
+* feat(ui): introduce `FeaturedNotificationWarningBanner` and move warning UI to `ActiveAppsPage` by @D4vidDf in [#317](https://github.com/D4vidDf/HyperBridge/pull/317)
+* feat(smart-actions): Directions button for street addresses (#270) by @noelpatata2 in [#318](https://github.com/D4vidDf/HyperBridge/pull/318)
+* ci: add GitHub Actions workflow for PR test gating and debug APK artifact (#349) by @D4vidDf in [#352](https://github.com/D4vidDf/HyperBridge/pull/352)
+* feat(translators): Custom Translators Framework (.htrans), Visual Editor, Dynamic Engine, Theme Bundling & SAF Sharing (#271) by @D4vidDf in [#353](https://github.com/D4vidDf/HyperBridge/pull/353)
+* feat: add system update island integration and customization settings by @D4vidDf in [#365](https://github.com/D4vidDf/HyperBridge/pull/365)
+* fix: message island tap opens the app again on Android 15+ (#359) by @noelpatata in [#366](https://github.com/D4vidDf/HyperBridge/pull/366)
+* fix: only group bridged islands on Android 16+, where force grouping exists (#358) by @noelpatata in [#368](https://github.com/D4vidDf/HyperBridge/pull/368)
+* feat: add RAW_PARAM_V2 presentation mode with custom variables and actions by @D4vidDf in [#369](https://github.com/D4vidDf/HyperBridge/pull/369)
+* fix: drop the island group summary once no island is left (#372) by @noelpatata in [#373](https://github.com/D4vidDf/HyperBridge/pull/373)
+* fix: message island tap opens the app through an activity, not a broadcast trampoline (#371, #382) by @noelpatata in [#386](https://github.com/D4vidDf/HyperBridge/pull/386)
+* feat(design): Visual Island Template Composer with 10 official HyperOS templates, Design Hub Bento Grid & Design Manager (#272, #327, #383, #385) by @D4vidDf in [#390](https://github.com/D4vidDf/HyperBridge/pull/390)
+* fix: ensure small and big island visibility on HyperOS 4 Beta by setting dismissible to false by @D4vidDf in [#393](https://github.com/D4vidDf/HyperBridge/pull/393)
+* refactor(strings): optimize string resources for Crowdin quota and streamline documentation guides by @D4vidDf in [#399](https://github.com/D4vidDf/HyperBridge/pull/399)
+* fix(messaging): support AndroidX MessagingStyle avatars and prevent photo tinting (#395) by @D4vidDf in [#406](https://github.com/D4vidDf/HyperBridge/pull/406)
+* fix(call): match mute/unmute keywords as whole words by @noelpatata in [#408](https://github.com/D4vidDf/HyperBridge/pull/408)
+* PR: KWGT-Style Micro-Widgets Studio & Spatial Island Builder (#273, Phase 5) by @D4vidDf in [#411](https://github.com/D4vidDf/HyperBridge/pull/411)
+* fix(progress): a discount percentage is not download progress (#408 follow-up) by @noelpatata in [#412](https://github.com/D4vidDf/HyperBridge/pull/412)
+* feat: custom design translator persistence, file association import modals, and full backup support for translators/designs by @D4vidDf in [#413](https://github.com/D4vidDf/HyperBridge/pull/413)
+* fix: decouple widget ID and assets when duplicating a custom design by @D4vidDf in [#414](https://github.com/D4vidDf/HyperBridge/pull/414)
+* feat(translator): customizable compact pill media order and custom widget island styling by @D4vidDf in [#415](https://github.com/D4vidDf/HyperBridge/pull/415)
+* feat(translator): add 'float only on first alert' toggle to suppress repeated heads-up pop-ups on updates by @D4vidDf in [#416](https://github.com/D4vidDf/HyperBridge/pull/416)
+* chore: update SDK versions, dependencies, and Material 3 theme configuration by @D4vidDf in [#418](https://github.com/D4vidDf/HyperBridge/pull/418)
+* feat(studio): update button shape selector options and add shape serialization test by @D4vidDf in [#419](https://github.com/D4vidDf/HyperBridge/pull/419)
+* fix(nav): preserve navigation stack and home screen tab across configuration changes by @D4vidDf in [#420](https://github.com/D4vidDf/HyperBridge/pull/420)
+* feat(system): charging status island by @noelpatata in [#424](https://github.com/D4vidDf/HyperBridge/pull/424)
+* feat(charging): add customizable layout design options and live preview for charging island by @D4vidDf in [#426](https://github.com/D4vidDf/HyperBridge/pull/426)
+* feat(design): link featured banner cards to showcase pages by @D4vidDf in [#427](https://github.com/D4vidDf/HyperBridge/pull/427)
+* feat(design): redesign share bottom sheet with static previews, export selector, and optional linked translator by @D4vidDf in [#428](https://github.com/D4vidDf/HyperBridge/pull/428)
+* feat(ui): redesign Design & Translator Manager cards with overflow menu and delete confirmation by @D4vidDf in [#429](https://github.com/D4vidDf/HyperBridge/pull/429)
+* feat(system): USB and wireless debugging island by @noelpatata in [#430](https://github.com/D4vidDf/HyperBridge/pull/430)
+* feat(vpn): introduce VPN Island customization screen, detection modes by @D4vidDf in [#431](https://github.com/D4vidDf/HyperBridge/pull/431)
+* refactor(island): remove custom micro-widget binding and source management from permanent island by @D4vidDf in [#432](https://github.com/D4vidDf/HyperBridge/pull/432)
+* feat(translator): add show on lock screen behavior override and dynamic property switching by @D4vidDf in [#433](https://github.com/D4vidDf/HyperBridge/pull/433)
+* feat(packaging): introduce .hscheme format and standardize package file validation by @D4vidDf in [#443](https://github.com/D4vidDf/HyperBridge/pull/443)
+* feat(studio): support custom font imports and revamp palette and font family pickers by @D4vidDf in [#446](https://github.com/D4vidDf/HyperBridge/pull/446)
+* feat(widget): render custom fonts to bitmap, support button typefaces, and improve font resolution by @D4vidDf in [#447](https://github.com/D4vidDf/HyperBridge/pull/447)
+* feat(charging): introduce charging speed display mode, dual-cell wattage support, and Xiaomi charge time estimation by @D4vidDf in [#448](https://github.com/D4vidDf/HyperBridge/pull/448)
+* feat(design): enable custom design creation via Widget Studio from add design flow by @D4vidDf in [#449](https://github.com/D4vidDf/HyperBridge/pull/449)
+* feat(studio): add transparent background support and per-container color scheme overrides by @D4vidDf in [#451](https://github.com/D4vidDf/HyperBridge/pull/451)
+* feat(widget): support picture backgrounds on root canvas and improve notification visual resolution by @D4vidDf in [#452](https://github.com/D4vidDf/HyperBridge/pull/452)
+* feat: adaptive UI foundation for tablets, foldables, and landscape screens (Part 1) by @D4vidDf in [#453](https://github.com/D4vidDf/HyperBridge/pull/453)
+* feat(theme): modernize Theme Manager with Material 3 Expressive list items and named file sharing by @D4vidDf in [#454](https://github.com/D4vidDf/HyperBridge/pull/454)
+* feat(theme): adaptive split-pane and cascading panes UI for Theme Creator on tablets and foldables by @D4vidDf in [#455](https://github.com/D4vidDf/HyperBridge/pull/455)
+* feat(studio): introduce adaptive 3-column layout, canvas panning, and fluid viewport adjustments by @D4vidDf in [#456](https://github.com/D4vidDf/HyperBridge/pull/456)
+* feat(studio): introduce preview placeholder customization, live preview rendering, and package bundling by @D4vidDf in [#457](https://github.com/D4vidDf/HyperBridge/pull/457)
+* refactor(studio): extract ImageConfigSelectorCard for image source and configuration by @D4vidDf in [#458](https://github.com/D4vidDf/HyperBridge/pull/458)
+* feat(translator): introduce adaptive split-pane layout and cascading navigation in translator editor by @D4vidDf in [#460](https://github.com/D4vidDf/HyperBridge/pull/460)
+* feat(translator): introduce granular pill slot customization, contextual right designs, and media counter modes by @D4vidDf in [#463](https://github.com/D4vidDf/HyperBridge/pull/463)
+* fix(translator): restore standard and message translators to rc1 pill design by @D4vidDf in [#466](https://github.com/D4vidDf/HyperBridge/pull/466)
+* docs: update README for 0.6.0 and refresh screenshots by @D4vidDf in [#467](https://github.com/D4vidDf/HyperBridge/pull/467)
+* fix(translator): use sameWidthDigitInfo for media counter to prevent island resizing by @D4vidDf in [#470](https://github.com/D4vidDf/HyperBridge/pull/470)
+* feat(translator): add configurable timer start mode and direction for custom translators by @D4vidDf in [#471](https://github.com/D4vidDf/HyperBridge/pull/471)
+* Potential fix for code scanning alert no. 1: Workflow does not contain permissions by @D4vidDf in [#475](https://github.com/D4vidDf/HyperBridge/pull/475)
+* fix: permanent island stays hidden while a media player is playing (#445) by @noelpatata in [#476](https://github.com/D4vidDf/HyperBridge/pull/476)
+* fix(progress): ongoing browser notifications are not download progress (#231) by @noelpatata in [#477](https://github.com/D4vidDf/HyperBridge/pull/477)
+* feat(settings): add "Less in landscape" option to skip the heads-up popup when rotated by @noelpatata in [#478](https://github.com/D4vidDf/HyperBridge/pull/478)
+* fix(privacy): keep bridge notifications off the lock screen when the source is hidden there by @noelpatata in [#479](https://github.com/D4vidDf/HyperBridge/pull/479)
+* i18n(es): add Spanish translations for landscape float setting and troubleshooting by @D4vidDf in [#483](https://github.com/D4vidDf/HyperBridge/pull/483)
+* release: HyperBridge v0.6.0 Stable by @D4vidDf in [#484](https://github.com/D4vidDf/HyperBridge/pull/484)
+* feat(system): privacy indicators island for mic and camera in use (#481) by @noelpatata in [#486](https://github.com/D4vidDf/HyperBridge/pull/486)
+* fix(call): end the call island when the app rewrites the call into a follow-up (#226) by @noelpatata in [#487](https://github.com/D4vidDf/HyperBridge/pull/487)
+* fix(call,nav): call and navigation islands outlive HyperOS's 1 h default (#168) by @noelpatata in [#488](https://github.com/D4vidDf/HyperBridge/pull/488)
+* fix: the bridge notification repeats the source when the island is not drawn (#485) by @noelpatata in [#489](https://github.com/D4vidDf/HyperBridge/pull/489)
+* feat(privacy): add indicator style (icon vs dot) and text visibility customization options by @D4vidDf in [#491](https://github.com/D4vidDf/HyperBridge/pull/491)
+* fix: resolve WhatsApp shade duplication, unlock flicker with multiple messages, and media seek counter by @D4vidDf in [#492](https://github.com/D4vidDf/HyperBridge/pull/492)
+
+---
+
+### 💖 Comunidad y Agradecimientos
+Un sincero agradecimiento a todas las personas que contribuyeron con código, traducciones, pruebas y sugerencias durante este gran hito:
+* **[Sykeptical](https://github.com/sykeptical)** por los controles IPC fundamentales para la Grabación de Pantalla, la integración de VPN y los conceptos de deduplicación de mensajería.
+* **@noelpatata / @noelpatata2** por los botones de Acciones Inteligentes, la isla de Indicadores de Privacidad, la isla de depuración USB/inalámbrica, la isla de estado de carga, el modo "Menos en horizontal", la privacidad en pantalla de bloqueo y las correcciones del ciclo de vida de llamadas/navegación.
+* **@alexkoala** y **@solom185** por las traducciones localizadas.
+* A todas nuestras personas tester y creadoras de la Comunidad Showcase en Discord y GitHub.
+
+**Changelog Completo**: https://github.com/D4vidDf/HyperBridge/compare/v0.5.7...v0.6.0
+
+---
+
 ## HyperBridge v0.6.0-rc5 🚀 — Quinta Release Candidate
 
 ### ✨ Nuevas funciones y mejoras
