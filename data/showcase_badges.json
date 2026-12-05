@@ -1,6 +1,6 @@
 {
   "threshold_likes_for_community_badge": 15,
-  "last_synced": "2026-12-05T06:36:37Z",
+  "last_synced": "2026-12-05T20:00:09Z",
   "badge_definitions": {
     "official": {
       "label": "Official Preset",
@@ -33,32 +33,32 @@
         "dev_approved",
         "official"
       ],
-      "votes": 1,
-      "downloads": 133
+      "votes": 2,
+      "downloads": 141
     },
     "schemes/retro-tech": {
       "badges": [
         "dev_approved",
         "official"
       ],
-      "votes": 3,
-      "downloads": 88
+      "votes": 4,
+      "downloads": 92
     },
     "schemes/coruna-solar-eclipse": {
       "badges": [
         "dev_approved",
         "official"
       ],
-      "votes": 1,
-      "downloads": 146
+      "votes": 2,
+      "downloads": 150
     },
     "schemes/summer-breeze": {
       "badges": [
         "dev_approved",
         "official"
       ],
-      "votes": 5,
-      "downloads": 288
+      "votes": 6,
+      "downloads": 299
     },
     "designs/musicrama": {
       "badges": [
@@ -66,12 +66,12 @@
         "official"
       ],
       "votes": 2,
-      "downloads": 127
+      "downloads": 137
     },
     "translators/discord-voice-call-timer": {
       "badges": [],
       "votes": 4,
-      "downloads": 67
+      "downloads": 71
     }
   }
 }
