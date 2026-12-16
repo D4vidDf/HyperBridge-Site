@@ -1,6 +1,6 @@
 {
   "threshold_likes_for_community_badge": 15,
-  "last_synced": "2026-12-16T05:40:23Z",
+  "last_synced": "2026-12-16T16:49:14Z",
   "badge_definitions": {
     "official": {
       "label": "Official Preset",
@@ -34,7 +34,7 @@
         "official"
       ],
       "votes": 6,
-      "downloads": 204
+      "downloads": 206
     },
     "schemes/retro-tech": {
       "badges": [
@@ -50,7 +50,7 @@
         "official"
       ],
       "votes": 4,
-      "downloads": 215
+      "downloads": 216
     },
     "schemes/summer-breeze": {
       "badges": [
@@ -58,7 +58,7 @@
         "official"
       ],
       "votes": 8,
-      "downloads": 416
+      "downloads": 418
     },
     "designs/musicrama": {
       "badges": [
@@ -66,7 +66,7 @@
         "official"
       ],
       "votes": 3,
-      "downloads": 240
+      "downloads": 241
     },
     "translators/discord-voice-call-timer": {
       "badges": [],
