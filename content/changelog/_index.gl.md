@@ -9,6 +9,50 @@ Follow the latest updates, features, and release history for **HyperBridge**.
 
 ---
 
+## HyperBridge v0.6.1 🚀
+
+This maintenance and feature update introduces **System Toggles Island**, **Lock Screen support for the native Permanent Island**, **Simplified Chinese (`zh-rCN`) localization**, **`{action.N.title}` tokens** for Widget Studio, and key lifecycle and Shizuku reliability fixes.
+
+---
+
+### 🌟 What's New & Highlights
+
+* **🎛️ System Toggles Island ([#493](https://github.com/D4vidDf/HyperBridge/pull/493))**: New "System toggles" integration (off by default) that displays a brief (~3 s) island when flipping battery saver, airplane mode, Do Not Disturb, silent/vibrate/ring, Bluetooth, Wi-Fi, mobile data, hotspot, NFC, location, or auto-brightness. Tapping the island opens the corresponding Settings page, with individual per-toggle switches in settings.
+* **🔒 Native Permanent Island on Lock Screen ([#517](https://github.com/D4vidDf/HyperBridge/pull/517))**: Added a **Show on Lock Screen** switch in Permanent Island settings (off by default) so HyperOS's native Permanent Island pill stays visible at the camera cutout while the device is locked, without requiring an accessibility overlay.
+* **🧩 `{action.N.title}` Token in Widget Studio ([#512](https://github.com/D4vidDf/HyperBridge/pull/512))**: Studio formulas can now read notification action button labels by index (`{action.0.title}`, `{action.1.title}`), enabling micro-widgets to react to toggle-style notification actions.
+* **🇨🇳 Simplified Chinese (`zh-rCN`) Localization ([#503](https://github.com/D4vidDf/HyperBridge/pull/503))**: Added full Simplified Chinese (`values-zh-rCN`) translation support.
+
+---
+
+### 🐛 Bug Fixes & Reliability
+
+* **Bring Back Swiped Permanent Island ([#518](https://github.com/D4vidDf/HyperBridge/pull/518))**: Fixed an issue where swiping the Permanent Island pill left dismissed it until the screen was turned off and back on (or the device was unlocked).
+* **Shizuku Workaround Update Routing ([#511](https://github.com/D4vidDf/HyperBridge/pull/511))**: Stateful island controllers now route update posts through `ShizukuManager.notifyInPlace()` on CN ROMs with the Shizuku/XMSF workaround enabled, rather than only the initial post.
+* **Lifecycle & Original Notification Removal ([#521](https://github.com/D4vidDf/HyperBridge/pull/521))**: Fixed "Remove original notification" for messaging sources by canceling with the real `sbn.key`, and properly retired stale and orphaned islands.
+
+---
+
+### What's Changed
+
+* feat(system): system toggles island for battery saver, DND, Bluetooth and more (#403) by @noelpatata in https://github.com/D4vidDf/HyperBridge/pull/493
+* Add Simplified Chinese (zh-rCN) localization by @lifefuck in https://github.com/D4vidDf/HyperBridge/pull/503
+* fix: route island update posts through the Shizuku workaround path by @xihale in https://github.com/D4vidDf/HyperBridge/pull/511
+* feat(widget): expose notification action titles as {action.N.title} by @GabrielVictorF in https://github.com/D4vidDf/HyperBridge/pull/512
+* feat(permanent-island): show native permanent island on the lock screen by @D4vidDf in https://github.com/D4vidDf/HyperBridge/pull/517
+* Fix/bring back swiped permanent island by @D4vidDf in https://github.com/D4vidDf/HyperBridge/pull/518
+* fix(lifecycle): remove originals by real key, retire stale and orphaned islands by @bnsware in https://github.com/D4vidDf/HyperBridge/pull/521
+
+### New Contributors
+
+* @lifefuck made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/503
+* @xihale made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/511
+* @GabrielVictorF made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/512
+* @bnsware made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/521
+
+**Full Changelog**: https://github.com/D4vidDf/HyperBridge/compare/v0_6_0...v0.6.1
+
+---
+
 ## HyperBridge v0.6.0 🚀 — The Spatial & Customization Update
 
 Welcome to the official, stable release of **HyperBridge v0.6.0**! 🎉

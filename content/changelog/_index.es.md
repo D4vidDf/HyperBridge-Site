@@ -9,6 +9,50 @@ Follow the latest updates, features, and release history for **HyperBridge**.
 
 ---
 
+## HyperBridge v0.6.1 🚀
+
+Esta actualización de mantenimiento y nuevas funciones incorpora la **Isla de ajustes rápidos del sistema**, **soporte de pantalla de bloqueo para la Isla Permanente nativa**, **traducción al chino simplificado (`zh-rCN`)**, tokens **`{action.N.title}`** para Widget Studio y mejoras clave en el ciclo de vida de notificaciones y Shizuku.
+
+---
+
+### 🌟 Novedades y aspectos destacados
+
+* **🎛️ Isla de ajustes rápidos del sistema ([#493](https://github.com/D4vidDf/HyperBridge/pull/493))**: Nueva integración de "Ajustes del sistema" (desactivada por defecto) que muestra una isla breve (~3 s) al cambiar el ahorro de batería, modo avión, No molestar, silencio/vibración/sonido, Bluetooth, Wi-Fi, datos móviles, punto de acceso, NFC, ubicación o brillo automático. Al tocarla se abre la pantalla de Ajustes correspondiente, con interruptores individuales por cada ajuste.
+* **🔒 Isla Permanente nativa en pantalla de bloqueo ([#517](https://github.com/D4vidDf/HyperBridge/pull/517))**: Añadido el interruptor **Mostrar en pantalla de bloqueo** en los ajustes de la Isla Permanente (desactivado por defecto) para que la píldora nativa de HyperOS permanezca visible junto al recorte de la cámara con el dispositivo bloqueado, sin necesidad de superposición de accesibilidad.
+* **🧩 Token `{action.N.title}` en Widget Studio ([#512](https://github.com/D4vidDf/HyperBridge/pull/512))**: Las fórmulas del estudio ahora pueden leer el título de los botones de acción de la notificación por índice (`{action.0.title}`, `{action.1.title}`), permitiendo que los micro-widgets reaccionen a acciones tipo interruptor.
+* **🇨🇳 Traducción al chino simplificado (`zh-rCN`) ([#503](https://github.com/D4vidDf/HyperBridge/pull/503))**: Añadido soporte completo para chino simplificado (`values-zh-rCN`).
+
+---
+
+### 🐛 Correcciones de errores y fiabilidad
+
+* **Recuperación de la Isla Permanente tras deslizarla ([#518](https://github.com/D4vidDf/HyperBridge/pull/518))**: Corregido un fallo por el que deslizar hacia la izquierda la píldora de la Isla Permanente la ocultaba hasta apagar y encender la pantalla (o desbloquear el dispositivo).
+* **Enrutamiento de actualizaciones con el método Shizuku ([#511](https://github.com/D4vidDf/HyperBridge/pull/511))**: Los controladores de islas con estado ahora envían también las actualizaciones a través de `ShizukuManager.notifyInPlace()` en ROMs CN con la solución alternativa de Shizuku/XMSF activada, en lugar de hacerlo solo en la primera publicación.
+* **Ciclo de vida y eliminación de notificaciones originales ([#521](https://github.com/D4vidDf/HyperBridge/pull/521))**: Corregida la opción "Eliminar notificación original" para notificaciones de mensajería utilizando la clave real (`sbn.key`), y retirada adecuada de islas obsoletas o huérfanas.
+
+---
+
+### What's Changed
+
+* feat(system): system toggles island for battery saver, DND, Bluetooth and more (#403) by @noelpatata in https://github.com/D4vidDf/HyperBridge/pull/493
+* Add Simplified Chinese (zh-rCN) localization by @lifefuck in https://github.com/D4vidDf/HyperBridge/pull/503
+* fix: route island update posts through the Shizuku workaround path by @xihale in https://github.com/D4vidDf/HyperBridge/pull/511
+* feat(widget): expose notification action titles as {action.N.title} by @GabrielVictorF in https://github.com/D4vidDf/HyperBridge/pull/512
+* feat(permanent-island): show native permanent island on the lock screen by @D4vidDf in https://github.com/D4vidDf/HyperBridge/pull/517
+* Fix/bring back swiped permanent island by @D4vidDf in https://github.com/D4vidDf/HyperBridge/pull/518
+* fix(lifecycle): remove originals by real key, retire stale and orphaned islands by @bnsware in https://github.com/D4vidDf/HyperBridge/pull/521
+
+### New Contributors
+
+* @lifefuck made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/503
+* @xihale made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/511
+* @GabrielVictorF made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/512
+* @bnsware made their first contribution in https://github.com/D4vidDf/HyperBridge/pull/521
+
+**Full Changelog**: https://github.com/D4vidDf/HyperBridge/compare/v0_6_0...v0.6.1
+
+---
+
 ## HyperBridge v0.6.0 🚀 — La actualización de personalización y diseño espacial
 
 ¡Te damos la bienvenida al lanzamiento oficial y estable de **HyperBridge v0.6.0**! 🎉
