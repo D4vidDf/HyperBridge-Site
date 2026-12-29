@@ -1,6 +1,6 @@
 {
   "threshold_likes_for_community_badge": 15,
-  "last_synced": "2026-12-29T14:41:45Z",
+  "last_synced": "2026-12-29T23:12:34Z",
   "badge_definitions": {
     "official": {
       "label": "Official Preset",
@@ -42,7 +42,7 @@
         "official"
       ],
       "votes": 9,
-      "downloads": 212
+      "downloads": 213
     },
     "schemes/coruna-solar-eclipse": {
       "badges": [
@@ -50,7 +50,7 @@
         "official"
       ],
       "votes": 6,
-      "downloads": 287
+      "downloads": 292
     },
     "schemes/summer-breeze": {
       "badges": [
@@ -58,7 +58,7 @@
         "official"
       ],
       "votes": 9,
-      "downloads": 565
+      "downloads": 568
     },
     "designs/musicrama": {
       "badges": [
@@ -66,7 +66,7 @@
         "official"
       ],
       "votes": 4,
-      "downloads": 355
+      "downloads": 358
     },
     "translators/discord-voice-call-timer": {
       "badges": [],
